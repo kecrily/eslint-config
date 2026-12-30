@@ -15,7 +15,7 @@ export const style = defineConfig({
     'style/computed-property-spacing': ['error', 'never', { enforceForClassMembers: true }],
     'style/dot-location': ['error', 'property'],
     'style/eol-last': 'error',
-    'style/func-call-spacing': ['error', 'never'],
+    'style/function-call-spacing': ['error', 'never'],
     'style/indent': ['error', 2, {
       SwitchCase: 1,
       VariableDeclarator: 1,

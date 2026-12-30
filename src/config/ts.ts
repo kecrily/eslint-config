@@ -1,7 +1,10 @@
 import { defineConfig } from 'eslint/config'
-import { GLOB_JTSX, GLOB_MARKDOWN, GLOB_TS, GLOB_TSX } from '../globs'
+import { GLOB_MARKDOWN, GLOB_TS, GLOB_TSX } from '../globs'
 import { parserTs } from '../parsers'
 import { pluginTs } from '../plugins'
+
+const tsExtensions = ['.ts', '.tsx', '.mts', '.cts']
+const extensions = ['.js', '.jsx', '.mjs', '.cjs', ...tsExtensions]
 
 export const ts = defineConfig([
   {
@@ -12,13 +15,11 @@ export const ts = defineConfig([
     },
     plugins: { ts: pluginTs as any },
     settings: {
-      'import/extensions': GLOB_JTSX,
-      'import/external-module-folders': ['node_modules', 'node_modules/@types'],
-      'import/parsers': {
-        'ts/parser': ['.ts', '.tsx']
-      },
-      'import/resolver': {
-        node: { extensions: GLOB_JTSX }
+      'import-x/extensions': extensions,
+      'import-x/external-module-folders': ['node_modules', 'node_modules/@types'],
+      'import-x/parsers-next': [{ parser: parserTs, extensions: tsExtensions }],
+      'import-x/resolver': {
+        node: { extensions }
       }
     },
     rules: {
