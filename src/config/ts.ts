@@ -11,7 +11,10 @@ export const ts = defineConfig([
     files: [GLOB_TS, GLOB_TSX],
     languageOptions: {
       parser: parserTs as any,
-      parserOptions: { project: true }
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname
+      }
     },
     plugins: { ts: pluginTs as any },
     settings: {

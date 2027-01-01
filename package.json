@@ -61,6 +61,7 @@
   },
   "devDependencies": {
     "@kecrily/eslint-config": "link:",
+    "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "typescript": "^5.9.3",
     "unbuild": "^3.6.1"

@@ -12,7 +12,8 @@ export const vue = defineConfig({
     parser: parserVue,
     parserOptions: {
       parser: parserTs,
-      project: true,
+      projectService: true,
+      tsconfigRootDir: import.meta.dirname,
       extraFileExtensions: ['.vue']
     }
   },
